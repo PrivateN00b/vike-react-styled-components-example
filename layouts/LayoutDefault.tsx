@@ -3,7 +3,8 @@ import "./style.css";
 import React from "react";
 import logoUrl from "../assets/logo.svg";
 import { Link } from "../components/Link.js";
-import { styled } from "styled-components";
+import { styled, ThemeProvider } from "styled-components";
+import { theme } from "../theme";
 
 const StyledLayout = styled.div`
   display: flex;
@@ -13,26 +14,28 @@ const StyledLayout = styled.div`
 
 export default function LayoutDefault({ children }: { children: React.ReactNode }) {
   return (
-    <StyledLayout>
-      <Sidebar>
-        <Logo />
-        <Link href="/">Welcome</Link>
-        <Link href="/todo">Todo</Link>
-        <Link href="/star-wars">Data Fetching</Link>
-        {""}
-      </Sidebar>
-      <Content>{children}</Content>
-    </StyledLayout>
+    <ThemeProvider theme={theme}>
+      <StyledLayout>
+        <Sidebar>
+          <Logo />
+          <Link href="/">Welcome</Link>
+          <Link href="/todo">Todo</Link>
+          <Link href="/star-wars">Data Fetching</Link>
+          {""}
+        </Sidebar>
+        <Content>{children}</Content>
+      </StyledLayout>
+    </ThemeProvider>
   );
 }
 
 const StyledSidebar = styled.div`
-  padding: 20px;
+  padding: ${({ theme }) => theme.padding};
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   line-height: 1.8em;
-  border-right: 2px solid #eee
+  border-right: 2px solid ${({ theme }) => theme.borderRightColor};
 `
 function Sidebar({ children }: { children: React.ReactNode }) {
   return (
@@ -43,7 +46,7 @@ function Sidebar({ children }: { children: React.ReactNode }) {
 }
 
 const StyledContent = styled.div`
-  padding: 20px;
+  padding: ${({ theme }) => theme.padding};
   padding-bottom: 50px;
   min-height: 100vh;
 `

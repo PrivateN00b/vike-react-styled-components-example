@@ -3,7 +3,7 @@ import { Counter } from "./Counter.js";
 import { styled } from "styled-components";
 
 const Title = styled.h1`
-  color: #BF4F74;
+  color: ${({ theme }) => theme.titleColor};
 `;
 
 export default function Page() {
